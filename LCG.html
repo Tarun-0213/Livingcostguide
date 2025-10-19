@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>Living Cost Guide</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* Welcome Page Styles */
+        .welcome-container {
+            text-align: center;
+            padding: 100px 20px;
+            background-color: #333;
+            color: white;
+        }
+
+        .welcome-container h1 {
+            font-size: 3rem;
+        }
+
+        .welcome-container p {
+            font-size: 1.2rem;
+        }
+
+        .welcome-container button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .welcome-container button:hover {
+            background-color: #45a049;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+            margin: auto;
+            margin-top: 100px;
+            color: white;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 5px;
+            color: white;
+            background-color: #3b5998; /* Facebook color */
+        }
+
+        .twitter.btn {
+            background-color: #1da1f2; /* Twitter color */
+        }
+
+        .google.btn {
+            background-color: #db4437; /* Google color */
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .bottom-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Living Cost Guide Styles */
+        header {
+            background-color: #333;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        #cities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .city-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            width: 300px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .city-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .city-card h2 {
+            margin: 10px 0;
+        }
+
+        .city-card button {
+            background-color: #333;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .city-card button:hover {
+            background-color: #555;
+        }
+
+        #budget-options {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        #cart {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* New Features Styles */
+        .budget-slider {
+            margin: 20px 0;
+        }
+
+        .search-bar {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .search-bar input {
+            padding: 10px;
+            width: 300px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+        }
+
+        .favorites-section {
+            margin: 20px 0;
+        }
+
+        .favorites-section h3 {
+            margin-bottom: 10px;
+        }
+
+        .favorites-section ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .favorites-section ul li {
+            background-color: #fff;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-sharing {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .social-sharing button {
+            margin: 0 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #3b5998;
+            color: white;
+        }
+
+        .social-sharing button.twitter {
+            background-color: #1da1f2;
+        }
+
+        .social-sharing button.google {
+            background-color: #db4437;
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Page -->
+    <div class="welcome-container" id="welcome-page">
+        <h1>Welcome to Living Cost Guide</h1>
+        <p>Find hotels, restaurants, and attractions according to your budget.</p>
+        <button onclick="showLoginPage()">Get Started</button>
+    </div>
+
+    <!-- Login Page -->
+    <div class="container login-container" id="login-page" style="display: none;">
+        <form onsubmit="validateLogin(event)">
+            <div class="row">
+                <h2 style="text-align:center">Login</h2>
+                <p style="text-align:center">Login to explore hotels and restaurants in your city.</p>
+                <div class="vl">
+                    <center><span class="vl-innertext">OR</span></center>
+                </div>
+                <center>
+                    <div class="col">
+                        <a href="#" class="fb btn">
+                            <i class="fa fa-facebook fa-fw"></i> Login with Facebook
+                        </a><br>
+                        <a href="#" class="twitter btn">
+                            <i class="fa fa-twitter fa-fw"></i> Login with Twitter
+                        </a><br>
+                        <a href="#" class="google btn">
+                            <i class="fa fa-google fa-fw"></i> Login with Google
+                        </a>
+                    </div>
+                </center>
+                <div class="col">
+                    <div class="hide-md-lg">
+                        <center><p>Or sign in manually:</p></center>
+                    </div>
+                    <center>
+                        <input type="text" name="username" id="username" placeholder="Username" required><br>
+                        <input type="password" name="password" id="password" placeholder="Password" required><br>
+                        <input type="submit" value="Login">
+                    </center>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="bottom-container">
+        <div class="row">
+            <div class="col">
+                <a href="#" style="color:white" class="btn" onclick="showSignUp()">Sign up</a>
+            </div>
+            <div class="col">
+                <a href="#" style="color:white" class="btn" onclick="showForgotPassword()">Forgot password?</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Living Cost Guide -->
+    <div id="main-content" style="display: none;">
+        <header>
+            <h1>Living Cost Guide</h1>
+            <p>Find hotels, restaurants, and attractions according to your budget in various cities across India.</p>
+        </header>
+
+        <main>
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search for hotels, restaurants, or attractions..." oninput="filterItems()">
+            </div>
+
+            <!-- Budget Slider -->
+            <div class="budget-slider">
+                <label for="budget">Set your budget (₹):</label>
+                <input type="range" id="budget" min="0" max="10000" value="5000" oninput="updateBudgetValue()">
+                <span id="budget-value">₹5000</span>
+            </div>
+
+            <!-- Cities Section -->
+            <section id="cities">
+                <div class="city-card" data-city="vijayawada">
+                    <img src="https://i.pinimg.com/originals/b4/b4/d3/b4b4d33beb55e294916c3d7b742c46dd.jpg" alt="Vijayawada">
+                    <h2>Vijayawada</h2>
+                    <p>Hotels, restaurants, and attractions for your budget.</p>
+                    <button onclick="showBudgetOptions('vijayawada')">View Options</button>
+                </div>
+                <div class="city-card" data-city="hyderabad">
+                    <img src="https://tse3.mm.bing.net/th?id=OIP.nSXTupPVSs8vayECzNTKogHaFj&pid=Api&P=0&h=220" alt="Hyderabad">
+                    <h2>Hyderabad</h2>
+                    <p>Hotels, restaurants, and attractions for your budget.</p>
+                    <button onclick="showBudgetOptions('hyderabad')">View Options</button>
+                </div>
+                <div class="city-card" data-city="vizag">
+                    <img src="https://static.toiimg.com/thumb/msid-105347241,width-1070,height-580,resizemode-75/105347241,pt-32,y_pad-40/105347241.jpg" alt="Vizag">
+                    <h2>Vizag</h2>
+                    <p>Hotels, restaurants, and attractions for your budget.</p>
+                    <button onclick="showBudgetOptions('vizag')">View Options</button>
+                </div>
+                <div class="city-card" data-city="ongole">
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1a/30/11/16/kothapatnam-beach.jpg?w=900&h=500&s=1" alt="Ongole">
+                    <h2>Ongole</h2>
+                    <p>Hotels, restaurants, and attractions for your budget.</p>
+                    <button onclick="showBudgetOptions('ongole')">View Options</button>
+                </div>
+                <!-- New Cities -->
+                <div class="city-card" data-city="mumbai">
+                    <img src="https://wallpaperaccess.com/full/1616141.jpg" alt="Mumbai">
+                    <h2>Mumbai</h2>
+                    <p>Hotels, restaurants, and attractions for your budget.</p>
+                    <button onclick="showBudgetOptions('mumbai')">View Options</button>
+                </div>
+                <div class="city-card" data-city="delhi">
+                    <img src="https://www.adotrip.com/public/images/city/master_images/5e4107a78f9be-Delhi_Red_fort.jpg" alt="Delhi">
+                    <h2>Delhi</h2>
+                    <p>Hotels, restaurants, and attractions for your budget.</p>
+                    <button onclick="showBudgetOptions('delhi')">View Options</button>
+                </div>
+                <div class="city-card" data-city="bangalore">
+                    <img src="https://tse3.mm.bing.net/th?id=OIP.1_X2VZE8s8OlDdrJ17-lAgHaEn&pid=Api&P=0&h=220" alt="Bangalore">
+                    <h2>Bangalore</h2>
+                    <p>Hotels, restaurants, and attractions for your budget.</p>
+                    <button onclick="showBudgetOptions('bangalore')">View Options</button>
+                </div>
+                <div class="city-card" data-city="chennai">
+                    <img src="https://iantiark.sirv.com/ER/bg/Chennai-bg.jpg?q=75&progressive=true" alt="Chennai">
+                    <h2>Chennai</h2>
+                    <p>Hotels, restaurants, and attractions for your budget.</p>
+                    <button onclick="showBudgetOptions('chennai')">View Options</button>
+                </div>
+                <div class="city-card" data-city="pune">
+                    <img src="https://tse2.mm.bing.net/th?id=OIP.7PZMUJAQt5ItRtaKztx9-QHaEO&pid=Api&P=0&h=220" alt="Pune">
+                    <h2>Pune</h2>
+                    <p>Hotels, restaurants, and attractions for your budget.</p>
+                    <button onclick="showBudgetOptions('pune')">View Options</button>
+                </div>
+                <div class="city-card" data-city="jaipur">
+                    <img src="https://tse2.mm.bing.net/th?id=OIP.Dgef0y0ZHUXw9tfIaVzfdAHaEb&pid=Api&P=0&h=220" alt="Jaipur">
+                    <h2>Jaipur</h2>
+                    <p>Hotels, restaurants, and attractions for your budget.</p>
+                    <button onclick="showBudgetOptions('jaipur')">View Options</button>
+                </div>
+                <div class="city-card" data-city="kolkata">
+                    <img src="https://tse1.mm.bing.net/th?id=OIP.eoy8J05GbW2RtYoTypyO9QHaEW&pid=Api&P=0&h=220" alt="Kolkata">
+                    <h2>Kolkata</h2>
+                    <p>Hotels, restaurants, and attractions for your budget.</p>
+                    <button onclick="showBudgetOptions('kolkata')">View Options</button>
+                </div>
+                <div class="city-card" data-city="ahmedabad">
+                    <img src="https://tse2.mm.bing.net/th?id=OIP.Pe9NcaazDNNjCFsmZTOAcQHaEK&pid=Api&P=0&h=220" alt="Ahmedabad">
+                    <h2>Ahmedabad</h2>
+                    <p>Hotels, restaurants, and attractions for your budget.</p>
+                    <button onclick="showBudgetOptions('ahmedabad')">View Options</button>
+                </div>
+            </section>
+
+            <!-- Budget Options Section -->
+            <section id="budget-options" style="display: none;">
+                <h2 id="city-name"></h2>
+                <div id="hotels">
+                    <h3>Hotels</h3>
+                    <ul id="hotel-list"></ul>
+                </div>
+                <div id="restaurants">
+                    <h3>Restaurants</h3>
+                    <ul id="restaurant-list"></ul>
+                </div>
+                <div id="attractions">
+                    <h3>Attractions</h3>
+                    <ul id="attraction-list"></ul>
+                </div>
+                <button onclick="goBack()">Back to Cities</button>
+                <button onclick="showCart()">View Cart</button>
+            </section>
+
+            <!-- Cart Section -->
+            <section id="cart" style="display: none;">
+                <h2>Your Cart</h2>
+                <ul id="cart-items"></ul>
+                <p><strong>Total Cost: ₹<span id="total-cost">0</span></strong></p>
+                <button onclick="goBack()">Continue Exploring</button>
+            </section>
+
+            <!-- Favorites Section -->
+            <section class="favorites-section">
+                <h3>Your Favorites</h3>
+                <ul id="favorites-list"></ul>
+            </section>
+
+            <!-- Social Sharing -->
+            <div class="social-sharing">
+                <button onclick="shareOnFacebook()"><i class="fa fa-facebook"></i> Share on Facebook</button>
+                <button class="twitter" onclick="shareOnTwitter()"><i class="fa fa-twitter"></i> Share on Twitter</button>
+                <button class="google" onclick="shareOnGoogle()"><i class="fa fa-google"></i> Share on Google+</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2023 Living Cost Guide. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Sample data for hotels, restaurants, and attractions
+        const cityData = {
+            vijayawada: {
+                hotels: [
+                    { name: "Hotel Krishna Grand", price: 1500 },
+                    { name: "The Gateway Hotel", price: 2500 },
+                    { name: "Fortune Murali Park", price: 3000 }
+                ],
+                restaurants: [
+                    { name: "Minerva Restaurant", price: 300 },
+                    { name: "Southern Spice", price: 500 },
+                    { name: "Barbeque Nation", price: 700 }
+                ],
+                attractions: [
+                    { name: "Prakasam Barrage", fee: 50 },
+                    { name: "Kanaka Durga Temple", fee: 0 },
+                    { name: "Bhavani Island", fee: 100 }
+                ]
+            },
+            hyderabad: {
+                hotels: [
+                    { name: "Taj Krishna", price: 5000 },
+                    { name: "Novotel Hyderabad", price: 4000 },
+                    { name: "Lemon Tree Premier", price: 3500 }
+                ],
+                restaurants: [
+                    { name: "Paradise Biryani", price: 250 },
+                    { name: "Ohri's Jiva Imperia", price: 600 },
+                    { name: "Chutneys", price: 400 }
+                ],
+                attractions: [
+                    { name: "Charminar", fee: 100 },
+                    { name: "Golconda Fort", fee: 200 },
+                    { name: "Ramoji Film City", fee: 1200 }
+                ]
+            },
+            vizag: {
+                hotels: [
+                    { name: "The Park Vizag", price: 4000 },
+                    { name: "Taj Gateway", price: 4500 },
+                    { name: "Dolphin Hotel", price: 2000 }
+                ],
+                restaurants: [
+                    { name: "Sea Inn", price: 400 },
+                    { name: "The Eatery", price: 500 },
+                    { name: "Dhaba Estd 1986", price: 300 }
+                ],
+                attractions: [
+                    { name: "RK Beach", fee: 0 },
+                    { name: "Kailasagiri", fee: 50 },
+                    { name: "Submarine Museum", fee: 100 }
+                ]
+            },
+            ongole: {
+                hotels: [
+                    { name: "Hotel Srinivas", price: 1000 },
+                    { name: "Hotel Raj Residency", price: 1500 },
+                    { name: "Hotel Sai Krishna", price: 1200 }
+                ],
+                restaurants: [
+                    { name: "Kritunga Restaurant", price: 300 },
+                    { name: "Bawarchi Restaurant", price: 400 },
+                    { name: "Sri Sai Ram Parlour", price: 200 }
+                ],
+                attractions: [
+                    { name: "Kothapatnam Beach", fee: 0 },
+                    { name: "Chirala Beach", fee: 0 },
+                    { name: "Ongole Fort", fee: 50 }
+                ]
+            },
+            mumbai: {
+                hotels: [
+                    { name: "Taj Mahal Palace", price: 10000 },
+                    { name: "The Oberoi", price: 12000 },
+                    { name: "Trident Nariman Point", price: 9000 }
+                ],
+                restaurants: [
+                    { name: "Leopold Cafe", price: 1000 },
+                    { name: "Bademiya", price: 500 },
+                    { name: "Britannia & Co.", price: 700 }
+                ],
+                attractions: [
+                    { name: "Gateway of India", fee: 0 },
+                    { name: "Marine Drive", fee: 0 },
+                    { name: "Elephanta Caves", fee: 200 }
+                ]
+            },
+            delhi: {
+                hotels: [
+                    { name: "The Leela Palace", price: 11000 },
+                    { name: "Taj Mahal Hotel", price: 10000 },
+                    { name: "The Imperial", price: 13000 }
+                ],
+                restaurants: [
+                    { name: "Karim's", price: 400 },
+                    { name: "Bukhara", price: 1500 },
+                    { name: "Indian Accent", price: 2000 }
+                ],
+                attractions: [
+                    { name: "India Gate", fee: 0 },
+                    { name: "Red Fort", fee: 100 },
+                    { name: "Qutub Minar", fee: 150 }
+                ]
+            },
+            bangalore: {
+                hotels: [
+                    { name: "The Ritz-Carlton", price: 12000 },
+                    { name: "Taj West End", price: 11000 },
+                    { name: "The Leela Palace", price: 13000 }
+                ],
+                restaurants: [
+                    { name: "Mavalli Tiffin Room", price: 300 },
+                    { name: "Vidyarthi Bhavan", price: 200 },
+                    { name: "Karavalli", price: 1000 }
+                ],
+                attractions: [
+                    { name: "Lalbagh Botanical Garden", fee: 50 },
+                    { name: "Cubbon Park", fee: 0 },
+                    { name: "Bangalore Palace", fee: 200 }
+                ]
+            },
+            chennai: {
+                hotels: [
+                    { name: "The Leela Palace", price: 10000 },
+                    { name: "Taj Coromandel", price: 11000 },
+                    { name: "ITC Grand Chola", price: 12000 }
+                ],
+                restaurants: [
+                    { name: "Murugan Idli Shop", price: 100 },
+                    { name: "Dakshin", price: 1500 },
+                    { name: "Peshawri", price: 2000 }
+                ],
+                attractions: [
+                    { name: "Marina Beach", fee: 0 },
+                    { name: "Kapaleeshwarar Temple", fee: 0 },
+                    { name: "Fort St. George", fee: 100 }
+                ]
+            },
+            pune: {
+                hotels: [
+                    { name: "JW Marriott", price: 9000 },
+                    { name: "The Westin", price: 10000 },
+                    { name: "Hyatt Regency", price: 11000 }
+                ],
+                restaurants: [
+                    { name: "Vaishali", price: 300 },
+                    { name: "Shreyas", price: 500 },
+                    { name: "Malaka Spice", price: 700 }
+                ],
+                attractions: [
+                    { name: "Shaniwar Wada", fee: 50 },
+                    { name: "Aga Khan Palace", fee: 100 },
+                    { name: "Sinhagad Fort", fee: 0 }
+                ]
+            },
+            jaipur: {
+                hotels: [
+                    { name: "Rambagh Palace", price: 15000 },
+                    { name: "The Oberoi Rajvilas", price: 16000 },
+                    { name: "Jai Mahal Palace", price: 14000 }
+                ],
+                restaurants: [
+                    { name: "Chokhi Dhani", price: 500 },
+                    { name: "Laxmi Misthan Bhandar", price: 300 },
+                    { name: "1135 AD", price: 2000 }
+                ],
+                attractions: [
+                    { name: "Amber Fort", fee: 200 },
+                    { name: "Hawa Mahal", fee: 50 },
+                    { name: "City Palace", fee: 150 }
+                ]
+            },
+            kolkata: {
+                hotels: [
+                    { name: "The Oberoi Grand", price: 11000 },
+                    { name: "Taj Bengal", price: 12000 },
+                    { name: "ITC Sonar", price: 13000 }
+                ],
+                restaurants: [
+                    { name: "Peter Cat", price: 500 },
+                    { name: "Kewpie's", price: 700 },
+                    { name: "Flurys", price: 300 }
+                ],
+                attractions: [
+                    { name: "Victoria Memorial", fee: 100 },
+                    { name: "Howrah Bridge", fee: 0 },
+                    { name: "Dakshineswar Kali Temple", fee: 0 }
+                ]
+            },
+            ahmedabad: {
+                hotels: [
+                    { name: "The Leela Gandhinagar", price: 10000 },
+                    { name: "Hyatt Regency", price: 11000 },
+                    { name: "Taj Skyline", price: 12000 }
+                ],
+                restaurants: [
+                    { name: "Agashiye", price: 1000 },
+                    { name: "Gordhan Thal", price: 500 },
+                    { name: "Vishalla", price: 700 }
+                ],
+                attractions: [
+                    { name: "Sabarmati Ashram", fee: 0 },
+                    { name: "Kankaria Lake", fee: 50 },
+                    { name: "Adalaj Stepwell", fee: 0 }
+                ]
+            }
+        };
+
+        let cart = [];
+        let totalCost = 0;
+        let favorites = [];
+
+        // Page Navigation Functions
+        function showLoginPage() {
+            document.getElementById('welcome-page').style.display = 'none';
+            document.getElementById('login-page').style.display = 'block';
+        }
+
+        function showMainContent() {
+            document.getElementById('login-page').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+        }
+
+        function showBudgetOptions(city) {
+            document.getElementById('cities').style.display = 'none';
+            document.getElementById('budget-options').style.display = 'block';
+            document.getElementById('city-name').textContent = city.charAt(0).toUpperCase() + city.slice(1);
+
+            const data = cityData[city];
+            renderList('hotel-list', data.hotels, 'Hotels');
+            renderList('restaurant-list', data.restaurants, 'Restaurants');
+            renderList('attraction-list', data.attractions, 'Attractions');
+        }
+
+        function renderList(listId, items, category) {
+            const list = document.getElementById(listId);
+            list.innerHTML = '';
+            items.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = `${item.name} - ₹${item.price}`;
+                const addButton = document.createElement('button');
+                addButton.textContent = 'Add to Cart';
+                addButton.onclick = () => addToCart(item, category);
+                const favoriteButton = document.createElement('button');
+                favoriteButton.textContent = 'Add to Favorites';
+                favoriteButton.onclick = () => addToFavorites(item, category);
+                li.appendChild(addButton);
+                li.appendChild(favoriteButton);
+                list.appendChild(li);
+            });
+        }
+
+        function addToCart(item, category) {
+            cart.push({ ...item, category });
+            totalCost += item.price || item.fee; // Use price or fee depending on the item
+            updateCart();
+        }
+
+        function addToFavorites(item, category) {
+            favorites.push({ ...item, category });
+            updateFavorites();
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            cartItems.innerHTML = '';
+            cart.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = `${item.name} (${item.category}) - ₹${item.price || item.fee}`;
+                cartItems.appendChild(li);
+            });
+            document.getElementById('total-cost').textContent = totalCost;
+        }
+
+        function updateFavorites() {
+            const favoritesList = document.getElementById('favorites-list');
+            favoritesList.innerHTML = '';
+            favorites.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = `${item.name} (${item.category}) - ₹${item.price || item.fee}`;
+                favoritesList.appendChild(li);
+            });
+        }
+
+        function goBack() {
+            document.getElementById('budget-options').style.display = 'none';
+            document.getElementById('cart').style.display = 'none';
+            document.getElementById('cities').style.display = 'flex';
+        }
+
+        function showCart() {
+            document.getElementById('cities').style.display = 'none';
+            document.getElementById('budget-options').style.display = 'none';
+            document.getElementById('cart').style.display = 'block';
+            updateCart();
+        }
+
+        // Budget Slider Function
+        function updateBudgetValue() {
+            const budgetValue = document.getElementById('budget').value;
+            document.getElementById('budget-value').textContent = `₹${budgetValue}`;
+            filterItems();
+        }
+
+        // Search Function
+        function filterItems() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const budget = document.getElementById('budget').value;
+            const cities = document.querySelectorAll('.city-card');
+            cities.forEach(city => {
+                const cityName = city.getAttribute('data-city');
+                const data = cityData[cityName];
+                const filteredHotels = data.hotels.filter(hotel => hotel.name.toLowerCase().includes(searchTerm) && hotel.price <= budget);
+                const filteredRestaurants = data.restaurants.filter(restaurant => restaurant.name.toLowerCase().includes(searchTerm) && restaurant.price <= budget);
+                const filteredAttractions = data.attractions.filter(attraction => attraction.name.toLowerCase().includes(searchTerm) && (attraction.fee || 0) <= budget);
+                if (filteredHotels.length > 0 || filteredRestaurants.length > 0 || filteredAttractions.length > 0) {
+                    city.style.display = 'block';
+                } else {
+                    city.style.display = 'none';
+                }
+            });
+        }
+
+        // Social Sharing Functions
+        function shareOnFacebook() {
+            alert('Shared on Facebook!');
+        }
+
+        function shareOnTwitter() {
+            alert('Shared on Twitter!');
+        }
+
+        function shareOnGoogle() {
+            alert('Shared on Google+!');
+        }
+
+        // Login Validation (Dummy Function)
+        function validateLogin(event) {
+            event.preventDefault();
+            alert('Login successful!');
+            showMainContent();
+        }
+
+        // Dummy Functions for Sign Up and Forgot Password
+        function showSignUp() {
+            alert('Sign Up functionality not implemented yet.');
+        }
+
+        function showForgotPassword() {
+            alert('Forgot Password functionality not implemented yet.');
+        }
+    </script>
+</body>
+</html>
